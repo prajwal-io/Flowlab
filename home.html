@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowLab | Visual AI workflows</title><meta name="description" content="Describe a workflow, connect AI agents and run them locally with FlowLab.">
+<link rel="stylesheet" href="/home.css"><script defer src="/home.js"></script></head>
+<body>
+<header><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor"><path d="M2 10 10 2H35L27 10Z M2 13H26L18 21H2Z M2 24H15L4 35H2Z"/></svg>FlowLab</a>
+<nav><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#faq">FAQ</a></nav>
+<div class="account"><button id="login">Log in</button><button class="dark" data-start>Get started</button></div></header>
+<main>
+<section class="hero">
+<h1>Build AI workflows<br><em>in plain English.</em></h1>
+<p>Describe what you need. FlowLab turns it into a visual workflow you can test, deploy locally, and review before sharing results.</p>
+<div class="actions"><button class="orange" data-start>Start building <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button id="demo"><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M4 3Q4 1 6 2L18 9Q19 10 18 11L6 18Q4 19 4 17Z"/></svg><span>See how it works</span></button></div>
+<section id="scene" aria-label="Example workflow">
+<svg id="wave" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="chain"></div>
+<output id="caption" hidden></output>
+</section></section>
+<section class="section" id="how"><h2>From a prompt to a working flow</h2>
+<div class="grid"><article><small>01</small><h3>Describe the task</h3><p>Tell the builder what you want to accomplish. Attach notes or a CSV to give it real material.</p></article>
+<article><small>02</small><h3>Shape the workflow</h3><p>Inspect the draft, change an agent’s instructions, or drag a new step onto a connection.</p></article>
+<article><small>03</small><h3>Verify and deploy</h3><p>Test the draft in a sandbox, check its output, then deploy a fixed version. Approve each response before it leaves FlowLab.</p></article></div></section>
+<section class="section" id="examples"><h2>Try a workflow</h2><div class="grid">
+<button data-example="0"><b>Meeting notes ↗</b>Turn a transcript into decisions, owners, and deadlines.</button>
+<button data-example="1"><b>Support tickets ↗</b>Route urgent issues to a separate response path.</button>
+<button data-example="2"><b>Customer feedback ↗</b>Group recurring issues and prioritize product fixes.</button></div></section>
+<section class="section" id="faq"><h2>Questions</h2>
+<details><summary>Where does my data go?</summary><p>FlowLab runs on this computer. Each account has its own workspace. Workflows and results stay in local SQLite storage. Chat lasts for this tab.</p></details>
+<details><summary>Do I need an API key?</summary><p>No. FlowLab uses local chat models through Ollama. Keep Ollama and the FlowLab server running while you work.</p></details>
+<details><summary>What can the agents do?</summary><p>Agents analyze, transform, and write text. They can prepare replies for review. They do not send emails, browse the web, or change external systems.</p></details></section>
+</main><footer>FlowLab <a href="#">Back to top ↑</a></footer>
+<dialog><button id="close" aria-label="Close">×</button><h2 id="title">Create your account</h2>
+<p>Local preview. Use a test password and sample data. No email verification required.</p>
+<form><label id="nameLabel">Name<input name="name" autocomplete="name" maxlength="60" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input type="password" autocomplete="new-password" name="password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+<div id="error" role="alert"></div>
+<button class="orange" id="submit">Create account</button></form>
+<button id="switch">Already registered? Log in</button></dialog>
+</body></html>

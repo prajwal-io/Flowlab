@@ -1,0 +1,20 @@
+# Local workspaces, SQLite journals and backups
+data/
+*.sqlite*
+*.db
+*.db-*
+*.bak
+# Secrets and machine-specific settings
+.env*
+!.env.example
+*.pem
+*.key
+*.pfx
+# Development output
+node_modules/
+test-results/
+playwright-report/
+*.log
+*.zip
+.DS_Store
+Thumbs.db

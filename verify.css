@@ -1,0 +1,36 @@
+#verify.tested{background:var(--soft-green);color:var(--positive);border-color:var(--border-green)}
+#verify svg{color:var(--positive)}
+#modal:has(#release){width:min(530px,95vw);max-height:92dvh;overflow:hidden}
+#modal:has(#release) .modalbody{max-height:calc(92dvh - 75px);padding-top:0}
+#release{display:grid;gap:15px;grid-template-columns:minmax(0,1fr);font-size:14px}
+#release nav{display:flex;gap:5px;position:sticky;top:0;z-index:1;background:white;padding:12px 0 2px}
+#release nav button{flex:1;font-size:13px;min-height:34px;padding:0 6px}
+#release .picked{background:var(--ink);color:white;border-radius:8px}
+#release .health{padding:16px;background:linear-gradient(116deg,#f8f7f3,#fff2e9);display:flex;align-items:center;gap:14px;border-radius:12px}
+.health>div{background:white;color:var(--primary);display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;box-shadow:var(--shadow)}
+.health strong{font-size:17px;letter-spacing:-.55px;overflow-wrap:anywhere}
+.health small{display:block;margin-top:4px}
+#release .pair{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#release .checklist{display:grid;gap:10px;font-size:13px;padding:0 4px}
+.checklist>div{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.checklist svg{flex:none}
+.pass svg{color:var(--positive)}
+#release .fix,#releaseError{color:var(--hot)}
+#releaseError:empty{display:none}
+#release details{margin:0;overflow-wrap:anywhere}
+#release pre{max-height:220px;overflow:auto;font:13px/1.55 var(--ui);margin:8px 0 0}
+#release #key{font:13px/1.6 var(--mono);user-select:all}
+#release .record{border-bottom:1px solid var(--line)}
+#release progress{width:100%;accent-color:var(--primary)}
+#release :is(input,textarea){width:100%;min-width:0;padding:10px;border:1px solid var(--strong);border-radius:8px;font:14px/1.4 var(--ui)}
+#release form{min-width:0;display:block}
+#release .health{animation:riseIn .26s ease-out}
+@keyframes riseIn{from{opacity:.3;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#release .health{animation:none}}
+@media(max-width:1180px){header [data-act=export] span,#saved{display:none}}
+@media(max-width:850px){#verify span,header [data-act=history] span{display:none}#verify{padding:0 8px}}
+@media(max-width:560px){header{padding:0 7px;gap:2px}#verify,#provider,header [data-act=history],#runner .primary{padding:0 5px}#runner .primary svg{margin-right:3px}#modal:has(#release) .modalbody{padding-inline:14px}#release nav button{font-size:12px;padding:0 3px}#release .pair button{padding:0 10px}}
+
+
+#verify{position:relative}
+#verify[data-pending]:not([data-pending=""])::after{content:attr(data-pending);position:absolute;right:-6px;top:-7px;background:var(--primary);border:2px solid white;color:white;border-radius:15px;padding:2px 5px;font-size:11px;line-height:13px}

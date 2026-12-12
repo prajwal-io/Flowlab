@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Build, run and inspect AI agent workflows in an interactive local editor.">
+<title>FlowLab | AI orchestration</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/verify.css">
+</head>
+<body>
+<header>
+<a href="/" style="color:inherit;text-decoration:none" class="brand" aria-label="FlowLab home"><svg width="33" height="34" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M2 10 10 2H35L27 10Z M2 13H26L18 21H2Z M2 24H15L4 35H2Z"/></svg>FlowLab</a>
+<div class="sep"></div>
+<button type="button" id="project" data-act="project" aria-haspopup="true"><i data-i="Workflow"></i><b id="projectTitle"></b><i data-i="ChevronDown"></i></button>
+<span id="saved"></span>
+<div class="spacer"></div>
+<button type="button" id="provider" data-act="provider" title="Local model settings">Ollama</button><button type="button" data-act="history" title="Run history"><i data-i="History"></i><span>History</span></button>
+<button type="button" class="box" data-act="export" title="Export workflow"><i data-i="Download"></i><span>Export</span></button>
+<button class="box" id="verify" title="Verify and deploy"><i data-i="ShieldCheck"></i><span>Verify</span></button><div id="runner"></div><button id="profile" title="Account" aria-label="Account"></button>
+</header>
+<div id="workspace">
+<aside id="library" class="builder"><nav id="sideTabs">
+<button type="button" data-studio="chat" title="Open AI builder"><i data-i="AudioLines"></i>Builder</button>
+<button type="button" data-studio="nodes" title="Open node library"><i data-i="Boxes"></i>Nodes</button>
+<button type="button" data-act="library" title="Close sidebar" aria-label="Close sidebar"><i data-i="PanelLeftClose"></i></button>
+</nav>
+<section id="assistant">
+<section id="conversation">
+<section id="intro">
+<div id="loom" aria-hidden="true"></div>
+<h1>Build with FlowLab</h1>
+<p>Describe a task, test the result, then approve it for live use.</p>
+<section id="ideas"></section>
+</section>
+<section id="turns" aria-live="polite"></section>
+</section>
+<section id="proposal" hidden></section>
+<section id="composer">
+<div id="filetag" hidden></div>
+<textarea id="question" rows="3" maxlength="3000" placeholder="Ask FlowLab to build or edit…" aria-label="Describe a workflow or edit"></textarea>
+<footer>
+<button type="button" data-studio="upload" aria-label="Attach text or CSV" title="Attach text, Markdown, JSON or CSV"><i data-i="Paperclip"></i></button>
+<select id="intent" aria-label="Builder mode"><option value="auto">Auto</option><option value="new">New workflow</option><option value="edit">Edit canvas</option></select>
+<button type="button" id="submitAsk" data-studio="send" title="Send request" aria-label="Send request" disabled><i data-i="ArrowUp"></i></button>
+</footer>
+<input id="attachment" type="file" accept=".txt,.md,.csv,.json,.tsv" hidden>
+</section>
+<div id="assistFoot">
+<button type="button" data-studio="clear" title="Start a new conversation"><i data-i="FilePlus2"></i>New chat</button>
+<button type="button" data-act="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-i="Keyboard"></i></button>
+</div>
+</section>
+
+<label class="search"><i data-i="Search"></i><input type="search" id="search" aria-label="Search nodes" placeholder="Search nodes..." autocomplete="off"><kbd>/</kbd></label>
+<div id="choices"></div>
+<button type="button" id="keys" data-act="help"><i data-i="Keyboard"></i>Keyboard shortcuts<span class="spacer"></span><kbd>?</kbd></button>
+</aside>
+<main>
+<section id="stage" aria-label="Workflow canvas">
+<div id="viewport" tabindex="0" aria-label="Drag to pan, scroll to zoom">
+<div id="world"><svg id="wires"></svg><div id="nodes"></div></div>
+</div>
+<button type="button" id="askToggle" class="float bar" data-studio="chat"><i data-i="AudioLines"></i>Builder</button>
+<div id="draftFlag" hidden></div>
+<div id="tools" class="float bar"></div>
+<div id="layout" class="float">
+<button type="button" class="bar" data-act="layout" title="Auto layout"><i data-i="Network"></i><span>Auto layout</span></button>
+<button type="button" class="bar" data-act="full" title="Focus mode"><i data-i="Maximize"></i></button>
+</div>
+<div id="zoom" class="float bar">
+<button type="button" data-act="minus" title="Zoom out"><i data-i="Minus"></i></button>
+<button type="button" data-act="reset" id="ratio" title="Reset zoom"></button>
+<button type="button" data-act="plus" title="Zoom in"><i data-i="Plus"></i></button>
+<div class="sep"></div><button type="button" data-act="fit" title="Fit view (F)"><i data-i="Scan"></i></button>
+</div>
+<svg id="map" class="float bar" viewBox="0 0 156 92" aria-label="Minimap, drag to pan"></svg>
+<div id="hint" hidden></div>
+<div id="empty" hidden><h2>Start a workflow</h2><p>Add an input, an agent and an output.</p><button type="button" class="box" data-act="first">Add input</button></div>
+</section>
+<section id="console" aria-label="Run details">
+<section id="problem" hidden></section><div id="resize" title="Resize panel"></div>
+<div id="loghead"></div>
+<aside id="watch" hidden></aside><div id="events" tabindex="0" aria-live="polite"></div>
+</section>
+</main>
+</div>
+<div id="scrim" hidden></div>
+<aside id="inspector" hidden></aside>
+<div id="menu" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="upload" type="file" accept="application/json,.json" hidden>
+<noscript>Enable JavaScript to edit and run workflows in FlowLab.</noscript>
+<script defer src="/icons.js"></script>
+<script defer src="/graph.js"></script>
+<script defer src="/app.js"></script>
+<script defer src="/canvas.js"></script>
+<script defer src="/ui.js"></script>
+<script defer src="/studio.js"></script>
+<script defer src="/client.js"></script>
+<script defer src="/verify.js"></script>
+<script defer src="/profile.js"></script></body>
+<!--CREDITS-->
+</html>

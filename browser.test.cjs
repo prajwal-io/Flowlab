@@ -1,0 +1,47 @@
+const fs=require('node:fs')
+const {chromium}=require('playwright'),assert=require('node:assert'),{spawn}=require('child_process')
+;(async()=>{
+ const path=require('node:path')
+ const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'flowlab-ui-'))
+ console.log('Test data and screenshots in',dir)
+ const b=await chromium.launch({channel:'chrome'})
+ const s=spawn(process.execPath,['server.cjs'],{windowsHide:true,env:{...process.env,PORT:5196,FLOWLAB_DATA:dir}})
+ s.stderr.pipe(process.stderr)
+ const ready=()=> Promise.race([require('node:events').once(s.stdout,'data'),require('node:events').once(s,'exit').then(()=>{throw Error('Test server failed to start')})])
+ let p
+ try{
+ await ready()
+ p=await b.newPage({viewport:{width:1366,height:800}})
+ p.setDefaultTimeout(6500)
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e)})
+ const shot=n=>p.screenshot({path:path.join(dir,n+'.png')})
+ const hit=k=>p.click('[data-release="'+k+'"]')
+ const email=Date.now()+'@example.test'
+ await p.goto('http://localhost:5196/')
+ await p.click('[data-start]')
+ await p.fill('[name=name]','Tester');await p.fill('[name=email]',email);await p.fill('[name=password]',crypto.randomUUID())
+ await p.click('#submit');await p.waitForSelector('.node');await p.waitForTimeout(700)
+ await shot('canvasnew')
+ await p.click('#provider');await p.click('[data-model="qwen3:0.6b"]');await p.waitForSelector('[data-model="qwen3:0.6b"]:first-of-type')
+ assert.match(await p.locator('[data-model]').first().innerText(),/qwen3/)
+ await p.click('[data-act=dismiss]')
+ await p.click('#verify');await hit('Budget');await p.fill('#cap','30500');await hit('settings');await p.waitForSelector('#releaseError:not(:empty)')
+ await hit('Checks');await shot('checks')
+ await p.setViewportSize({width:390,height:844});await shot('mini');await p.click('[data-act=dismiss]');await shot('mobileeditor')
+ await p.setViewportSize({width:1366,height:800})
+ await p.click('#project');await p.click('[data-act=import]')
+ const g=require('./graph.js').example(),[a,c]=[g.nodes[0],g.nodes.at(-1)]
+ const writer=g.nodes[3];writer.limit=350;writer.model='qwen3:0.6b';writer.prompt='Summarize the supplied text in one short sentence.'
+ await p.setInputFiles('#upload',{name:'qa.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({name:'Review flow',nodes:[a,writer,c],edges:[[a.id,writer.id],[writer.id,c.id]]}))})
+ await p.waitForFunction(()=>document.title.includes('Review flow'))
+ await p.click('[data-act=run]');await p.waitForSelector('#verify.tested',{timeout:75000});await p.click('#verify')
+ await hit('deploy');await hit('publish');await p.waitForSelector('#key')
+ await hit('Live');await p.fill('#incoming','Hello <img src=x>');await hit('submit')
+ await p.waitForSelector('[data-release^="approve:"]',{timeout:75000});await p.waitForTimeout(450);assert.equal(await p.locator('#release img').count(),0);await shot('decision')
+ await p.click('[data-release^="approve:"]');await p.waitForSelector('text=Approved')
+ await p.click('[data-act=dismiss]');await p.click('#project');await p.click('[data-act=rename]');await p.fill('#rename input','New title');await p.press('#rename input','Enter')
+ await p.click('#verify');await hit('Versions');await hit('version:1');await hit('restore:1');await p.waitForFunction(()=>document.title.includes('Review flow'))
+ assert.deepEqual(errors,[]);console.log('UI passed')
+ }catch(e){console.log(e);process.exitCode=1}finally{await b.close();s.kill()}
+})()
